@@ -1,65 +1,65 @@
 {
-  "points_weight": 0.5381,
-  "market_weight": 0.2014,
-  "model_trust": 0.1927,
+  "points_weight": 0.5786,
+  "market_weight": 0.151,
+  "model_trust": 0.182,
   "edge_weights": {
-    "QB / Passing": 2.125,
+    "QB / Passing": 2.071,
     "Pass rush": 1.4,
-    "3rd down": 1.642,
+    "3rd down": 1.614,
     "Coverage scheme": 1.4,
-    "Explosive": 1.406,
-    "Rushing": 1.206,
-    "Red zone": 1.243,
-    "WR receiving": 0.822,
-    "TE receiving": 0.725,
-    "RB receiving": 0.382
+    "Explosive": 1.392,
+    "Rushing": 1.21,
+    "Red zone": 1.247,
+    "WR receiving": 0.859,
+    "TE receiving": 0.769,
+    "RB receiving": 0.399
   },
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-08",
   "season": 2026,
-  "graded_games": 147,
+  "graded_games": 161,
   "metrics": {
-    "model_mae": 9.394,
-    "blended_mae": 8.868,
-    "market_mae": 8.82,
-    "ats_pct": 53.061,
-    "su_pct": 68.027,
-    "total_mae": 10.495,
-    "total_market_mae": 10.296,
-    "ou_pct": 44.218
+    "model_mae": 9.418,
+    "blended_mae": 8.925,
+    "market_mae": 8.879,
+    "ats_pct": 51.553,
+    "su_pct": 66.46,
+    "total_mae": 10.557,
+    "total_market_mae": 10.382,
+    "ou_pct": 44.72
   },
   "calibration": {
-    "a": -0.24,
-    "b": 1.4736
+    "a": -0.1051,
+    "b": 1.3643
   },
   "recommended_points_weight": 0.7,
-  "recommended_market_weight": 0.28,
+  "recommended_market_weight": 0.0,
   "recommended_model_trust": 0.15,
   "prop_tuning": {
     "status": "ok",
-    "n": 216,
-    "recommended": 0.15,
+    "n": 335,
+    "recommended": 0.3,
     "losses": {
-      "0.0": 0.7206,
-      "0.15": 0.71282,
-      "0.3": 0.71658,
-      "0.45": 0.72487,
-      "0.6": 0.73697,
-      "0.75": 0.7531,
-      "0.9": 0.7741,
-      "1.0": 0.79167
+      "0.0": 0.72914,
+      "0.15": 0.71522,
+      "0.3": 0.71501,
+      "0.45": 0.71944,
+      "0.6": 0.72754,
+      "0.75": 0.73927,
+      "0.9": 0.75515,
+      "1.0": 0.76862
     },
-    "model_side_hit": 0.486
+    "model_side_hit": 0.481
   },
-  "prop_model_trust": 0.2765,
+  "prop_model_trust": 0.2824,
   "reconcile": {
-    "yards_per_point": 14.8377,
-    "pass_share": 0.6768,
-    "receiver_capture": 0.9377,
-    "n": 346,
+    "yards_per_point": 14.9083,
+    "pass_share": 0.6791,
+    "receiver_capture": 0.938,
+    "n": 373,
     "fit": {
-      "yards_per_point": 14.92,
-      "pass_share": 0.68,
-      "receiver_capture": 0.941
+      "yards_per_point": 15.12,
+      "pass_share": 0.686,
+      "receiver_capture": 0.939
     }
   }
 }

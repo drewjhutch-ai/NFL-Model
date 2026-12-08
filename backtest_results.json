@@ -2,46 +2,46 @@
   "season": 2025,
   "summary": {
     "games": 221,
-    "model_mae": 10.32543991949571,
-    "blended_mae": 9.926777033251772,
+    "model_mae": 10.327731102884941,
+    "blended_mae": 9.923046122728788,
     "market_mae": 9.90950226244344,
-    "ats_pct": 51.58371040723983,
+    "ats_pct": 49.321266968325794,
     "su_pct": 63.80090497737556,
-    "total_mae": 10.08586997173636,
+    "total_mae": 10.088011327554844,
     "total_market_mae": 10.138009049773755,
     "ou_pct": 52.94117647058824,
     "calibration_fit": {
-      "a": -0.1527,
-      "b": 1.2096
+      "a": -0.1509,
+      "b": 1.2027
     },
     "calibration": [
       {
         "p_home": "(0.0, 0.35]",
-        "pred": "0.285",
+        "pred": "0.283",
         "actual": "0.188",
         "n": "32"
       },
       {
         "p_home": "(0.35, 0.5]",
-        "pred": "0.423",
+        "pred": "0.422",
         "actual": "0.435",
         "n": "62"
       },
       {
         "p_home": "(0.5, 0.65]",
-        "pred": "0.582",
-        "actual": "0.5",
-        "n": "66"
+        "pred": "0.581",
+        "actual": "0.492",
+        "n": "65"
       },
       {
         "p_home": "(0.65, 0.8]",
         "pred": "0.701",
-        "actual": "0.69",
-        "n": "42"
+        "actual": "0.698",
+        "n": "43"
       },
       {
         "p_home": "(0.8, 1.0]",
-        "pred": "0.829",
+        "pred": "0.831",
         "actual": "0.947",
         "n": "19"
       }
@@ -52,49 +52,49 @@
       "facet": "QB / Passing",
       "correlation": 0.547,
       "suggested_weight": 1.92,
-      "current_weight": 2.125
+      "current_weight": 2.071
     },
     {
       "facet": "Explosive",
       "correlation": 0.479,
       "suggested_weight": 1.69,
-      "current_weight": 1.406
+      "current_weight": 1.392
     },
     {
       "facet": "3rd down",
       "correlation": 0.415,
       "suggested_weight": 1.46,
-      "current_weight": 1.642
+      "current_weight": 1.614
     },
     {
       "facet": "Rushing",
       "correlation": 0.414,
       "suggested_weight": 1.46,
-      "current_weight": 1.206
+      "current_weight": 1.21
     },
     {
       "facet": "WR receiving",
       "correlation": 0.358,
       "suggested_weight": 1.26,
-      "current_weight": 0.822
+      "current_weight": 0.859
     },
     {
       "facet": "Red zone",
       "correlation": 0.321,
       "suggested_weight": 1.13,
-      "current_weight": 1.243
+      "current_weight": 1.247
     },
     {
       "facet": "TE receiving",
       "correlation": 0.118,
       "suggested_weight": 0.42,
-      "current_weight": 0.725
+      "current_weight": 0.769
     },
     {
       "facet": "RB receiving",
       "correlation": 0.075,
       "suggested_weight": 0.26,
-      "current_weight": 0.382
+      "current_weight": 0.399
     }
   ]
 }
