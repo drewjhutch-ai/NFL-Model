@@ -21,6 +21,57 @@ from ui import kit
 from ui import week as week_mod
 
 
+_TIER_ICON = {"Elite": "🔥", "Strong": "✅", "Solid": "👍", "Lean": "👀", "Thin": "·"}
+
+
+def _headline(board) -> None:
+    """The one view that answers 'what does the model like this week?' — every market's
+    plays merged and ranked by conviction, so the best bets are the first thing seen."""
+    st.markdown("### 🎯 What the model likes this week")
+    if board is None or board.empty:
+        st.info("No plays yet — game lines aren't posted for this week.")
+        return
+    b = board[board["model_prob"].notna()].copy()
+    if b.empty:
+        st.info("No priced plays yet this week.")
+        return
+    liked = b[b["confidence"] >= 32].sort_values("confidence", ascending=False)
+    if liked.empty:
+        liked = b.sort_values("confidence", ascending=False).head(6)
+        st.caption("Nothing reached high conviction this week — these are the leanest leans, and the "
+                   "model sits on the market for everything else (no edge). A short list is it being "
+                   "honest, not lazy.")
+    else:
+        st.caption("Ranked by conviction — where the model most disagrees with the market. Sides hug "
+                   "the market all year, so this list is intentionally short; the plays here are the "
+                   "ones with a real, measured edge. **Win %** is calibrated; **Edge** is value vs the "
+                   "no-vig line; **Units** is a quarter-Kelly stake per 100u bankroll.")
+    rows = []
+    for _, r in liked.head(12).iterrows():
+        tier = betengine.confidence_label(r["confidence"])
+        rows.append({
+            "": _TIER_ICON.get(tier, ""),
+            "Conviction": tier,
+            "The bet": r["selection"],
+            "Market": r["market"],
+            "Odds": betengine.fmt_odds(r.get("market_odds")),
+            "Win %": round(float(r["model_prob"]) * 100),
+            "Edge": round(float(r["edge"]) * 100, 1) if pd.notna(r.get("edge")) else None,
+            "Units": round(float(r["kelly"]) * 100, 1) if pd.notna(r.get("kelly")) else None,
+            "Why": (str(r.get("rationale") or "")[:95]),
+        })
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True, column_config={
+        "": st.column_config.TextColumn("", width="small"),
+        "Win %": st.column_config.NumberColumn("Win %", format="%d%%"),
+        "Edge": st.column_config.NumberColumn("Edge", format="%+.1f%%",
+            help="Model win % minus the de-vigged market price. Positive = value."),
+        "Units": st.column_config.NumberColumn("Units", format="%.1fu",
+            help="Suggested quarter-Kelly stake per 100-unit bankroll."),
+    })
+    st.caption("Honest note: against-the-spread sides are ~break-even this year, so lean hardest on the "
+               "top tiers and the matchup reads in the Matchups tab. Not financial advice.")
+
+
 def _kpi_header(board, prop_df) -> None:
     ev = board[board["edge"].fillna(-1) > 0] if not board.empty else board
     best_edge = ev["edge"].max() * 100 if not ev.empty else None
@@ -322,18 +373,21 @@ def render(off: pd.DataFrame, deff: pd.DataFrame, schedule: pd.DataFrame,
     if prop_bets:
         board = pd.concat([board, pd.DataFrame(prop_bets)], ignore_index=True)
 
+    _headline(board)
+    st.divider()
     _kpi_header(board, prop_df)
     st.divider()
     if not board.empty:
-        _ml_ou_confidence(board)
-        st.divider()
-        _most_likely(board)
-        st.divider()
-        _most_edge(board)
-        st.divider()
-        _parlays(board)
-        st.divider()
-        _confidence(board, gp)
+        with st.expander("More detail — by market, edge, parlays, and confidence"):
+            _ml_ou_confidence(board)
+            st.divider()
+            _most_likely(board)
+            st.divider()
+            _most_edge(board)
+            st.divider()
+            _parlays(board)
+            st.divider()
+            _confidence(board, gp)
     else:
         st.info("No priced bets yet — game lines aren't posted and no player data for props.")
     st.divider()
