@@ -180,9 +180,35 @@ def win_prob(margin: float) -> float:
     return 0.5 * (1 + math.erf(margin / (config.MARGIN_STD * math.sqrt(2))))
 
 
+def league_team_ppg(schedule: pd.DataFrame, season: int, before_week: int | None = None) -> float:
+    """Average points per team from this season's completed games (with a prior-season
+    fallback), so the total projection centers on how the league is ACTUALLY scoring
+    rather than a static constant — removing the directional O/U bias a stale base
+    creates. Falls back to config.LEAGUE_TEAM_PPG when there's too little data.
+    """
+    if schedule is None or getattr(schedule, "empty", True) or "result" not in schedule.columns:
+        return config.LEAGUE_TEAM_PPG
+    s = schedule[(schedule.get("season") == season) & schedule["result"].notna()]
+    if before_week is not None and "week" in s.columns:
+        s = s[s["week"] < before_week]
+    if len(s) < 16 or not {"home_score", "away_score"}.issubset(s.columns):
+        # thin current-season sample → blend what we have with the prior year
+        prior = schedule[(schedule.get("season") == season - 1) & schedule["result"].notna()]
+        s = pd.concat([s, prior], ignore_index=True)
+        if len(s) < 16:
+            return config.LEAGUE_TEAM_PPG
+    totals = pd.to_numeric(s["home_score"], errors="coerce") + pd.to_numeric(s["away_score"], errors="coerce")
+    ppg = float(totals.dropna().mean()) / 2.0
+    return ppg if 15.0 <= ppg <= 30.0 else config.LEAGUE_TEAM_PPG
+
+
 def project_total(off: pd.DataFrame, deff: pd.DataFrame, home: str, away: str,
-                  pace: pd.Series | None = None) -> float:
-    """Projected combined points from matchup efficiency, adjusted for pace."""
+                  pace: pd.Series | None = None, league_ppg: float | None = None) -> float:
+    """Projected combined points from matchup efficiency, adjusted for pace.
+
+    ``league_ppg`` recenters the baseline on the league's actual scoring this season
+    (see league_team_ppg); without it, the static config constant is used.
+    """
     if home not in off.index or away not in off.index:
         return np.nan
 
@@ -196,7 +222,8 @@ def project_total(off: pd.DataFrame, deff: pd.DataFrame, home: str, away: str,
     h, a = exp_off(home, away), exp_off(away, home)
     if pd.isna(h) or pd.isna(a):
         return np.nan
-    total = 2 * config.LEAGUE_TEAM_PPG + (h + a) * config.PLAYS_PER_TEAM
+    base = league_ppg if (league_ppg is not None and not pd.isna(league_ppg)) else config.LEAGUE_TEAM_PPG
+    total = 2 * base + (h + a) * config.PLAYS_PER_TEAM
     if pace is not None and len(pace) and home in pace.index and away in pace.index:
         lg = float(pace.mean())
         extra = (pace.get(home, lg) + pace.get(away, lg) - 2 * lg)
@@ -386,7 +413,7 @@ def assess(row: pd.Series, off: pd.DataFrame, deff: pd.DataFrame, extras: dict) 
         why = [e for e in fe if e["impact"] >= 6][:3]
 
     # total (over/under): pace-aware, QB-out & weather adjusted, then market-blended
-    model_total = project_total(off, deff, home, away, extras.get("pace"))
+    model_total = project_total(off, deff, home, away, extras.get("pace"), extras.get("league_ppg"))
     if qb is not None and not qb.empty and pd.notna(model_total):
         model_total -= 0.5 * (qb_adjustment(qb, home) + qb_adjustment(qb, away))
     if pd.notna(model_total):

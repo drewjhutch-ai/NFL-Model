@@ -61,7 +61,10 @@ def walk_forward(pbp_all: pd.DataFrame, schedule: pd.DataFrame, season: int,
         from data import market_ratings as _mkt
         prior = schedule[(schedule["season"] == season) & (schedule["week"] < wk)]
         mkt_rtg = _mkt.market_power_ratings(prior, season)
-        extras = {"pace": pace, "points_rtg": pts, "elo": elo_r, "market_rtg": mkt_rtg}
+        # league scoring baseline from games before this week only (honest, self-correcting)
+        lg_ppg = betting.league_team_ppg(schedule, season, before_week=wk)
+        extras = {"pace": pace, "points_rtg": pts, "elo": elo_r, "market_rtg": mkt_rtg,
+                  "league_ppg": lg_ppg}
         for _, r in games[games["week"] == wk].iterrows():
             a = betting.assess(r, off, deff, extras)
             if pd.isna(a["model_margin"]):

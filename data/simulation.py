@@ -43,7 +43,7 @@ def simulate(off: pd.DataFrame, deff: pd.DataFrame, home: str, away: str,
                                          extras.get("points_rtg"), extras.get("elo"),
                                          extras.get("injury_pts"), sharp_mgn,
                                          market_rtg=extras.get("market_rtg"))  # + = home
-    total_mean = betting.project_total(off, deff, home, away, extras.get("pace"))
+    total_mean = betting.project_total(off, deff, home, away, extras.get("pace"), extras.get("league_ppg"))
     if pd.isna(margin_mean) or pd.isna(total_mean):
         _SIM_MEMO[_key] = {}
         return {}

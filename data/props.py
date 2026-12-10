@@ -246,7 +246,7 @@ def auto_prop_picks(stats: pd.DataFrame, off, deff, extras: dict, games: pd.Data
     for _, g in games.iterrows():
         home, away = g["home_team"], g["away_team"]
         margin = betting.project_margin(off, deff, home, away, st_ppg, qb)
-        total = betting.project_total(off, deff, home, away, extras.get("pace"))
+        total = betting.project_total(off, deff, home, away, extras.get("pace"), extras.get("league_ppg"))
         wx = weather_effects(g)   # wind suppresses passing, tilts to the run
         for team, opp, is_home in ((away, home, False), (home, away, True)):
             script = 0.0 if pd.isna(margin) else float(margin if is_home else -margin)

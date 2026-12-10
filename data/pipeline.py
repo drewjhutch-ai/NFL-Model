@@ -9,8 +9,8 @@ from __future__ import annotations
 import config
 from data import (adjust, coaching, drives, elo, form, injuries, injury_value,
                   loaders, ngs, off_coverage, players, positional, pressure,
-                  qbvalue, receiving, rushing, sharp, situational, tendencies,
-                  touchdowns, turnovers)
+                  qb_rush, qbvalue, receiving, rushing, sharp, situational,
+                  tendencies, touchdowns, turnovers)
 from data import betting as betmodel
 
 
@@ -120,6 +120,9 @@ def build_frames():
         # receiver usage profiles from air yards (aDOT, air-yards share, role) — the
         # real matchup substance behind the WR–CB panel and receiving props.
         "receiving": receiving.receiver_profiles(pbp, config.CURRENT_SEASON),
+        # QB rushing: who runs, and which defenses can't contain it (designed + scramble)
+        "qb_rush_def": qb_rush.qb_rush_defense(pbp, posmap, config.CURRENT_SEASON),
+        "qb_rushers": qb_rush.qb_rushers(pbp, posmap, config.CURRENT_SEASON),
         "wr_off": wr_off,
         "wr_def": wr_def,
         "qb": pressure.qb_profiles(pbp_w, posmap),
@@ -176,6 +179,9 @@ def build_frames():
     extras["roster_moves"] = _moves
     extras["form"] = form.team_form(pbp)
     extras["schedule"] = schedule  # for situational home/away splits
+    # center the total projection on how the league is ACTUALLY scoring this season
+    # (removes the static-base O/U bias); falls back to the config constant when thin
+    extras["league_ppg"] = betmodel.league_team_ppg(schedule, config.CURRENT_SEASON)
     extras["sos"] = betmodel.strength_of_schedule(schedule, betmodel.power_ratings(off, deff))
     rosters = loaders.load_rosters()
     inj_map, inj_week = injuries.build(

@@ -699,11 +699,21 @@ def _cov_grid(away, home, extras) -> bool:
     tgts = []
     for o, d in ((away, home), (home, away)):
         if d in soft:
-            tgts.append(f"<b>{o}</b> should hunt the <b>{soft[d]}</b> matchup "
-                        f"({d} allows the {ordinal(int(cbp.loc[d, f'ypt_{soft[d]}_rank']))}-most YPT there)")
+            spot = soft[d]
+            # this whole table is yards-per-TARGET, i.e. the passing game — say so,
+            # so "RB" reads as the RB as a receiver, not a rusher.
+            where = {"RB": "RBs out of the backfield (receiving)",
+                     "TE": "the TE in the passing game",
+                     "WR": "the WRs", "Slot": "the slot", "Outside": "outside"}.get(spot, spot)
+            tgts.append(f"<b>{o}</b> should target <b>{where}</b> "
+                        f"({d} allows the {ordinal(int(cbp.loc[d, f'ypt_{spot}_rank']))}-most "
+                        f"yards per target there)")
     if tgts:
         st.markdown('<div class="sub" style="margin-top:8px">▸ ' +
-                    "<br>▸ ".join(tgts) + "</div>", unsafe_allow_html=True)
+                    "<br>▸ ".join(tgts) +
+                    '<br><span style="color:var(--ink-faint)">All figures are receiving '
+                    '(yards per target). QB rushing is its own panel below.</span></div>',
+                    unsafe_allow_html=True)
     st.markdown("</div>", unsafe_allow_html=True)
     return True
 
@@ -857,6 +867,44 @@ def _trench_lab(away, home, deff, extras) -> None:
                "run defense. An underdog owning the trenches is one of football's strongest angles.")
 
 
+def _qb_rush_panel(away, home, extras) -> bool:
+    """QB rushing matchup: each QB's rush yards/game vs the opponent's QB-rush defense."""
+    from data import qb_rush as qr
+    qdef = extras.get("qb_rush_def")
+    qrun = extras.get("qb_rushers")
+    if qdef is None or getattr(qdef, "empty", True):
+        return False
+    names = extras.get("player_names") or {}
+    st.markdown("#### QB rushing")
+    st.caption("Designed QB runs + scrambles — the QB's rushing yards per game vs the defense's "
+               "ability to contain it (1 = stingiest, 32 = softest). A runner vs a leaky front is "
+               "rushing yards, scramble first downs, and broken-play explosives the coverage read misses.")
+    takes = []
+    for col, (o, d) in zip(st.columns(2), ((away, home), (home, away))):
+        with col:
+            qb_ypg, qb_name = None, None
+            if qrun is not None and not qrun.empty:
+                t = qrun[qrun["posteam"] == o]
+                if not t.empty:
+                    pid = t["rush_yds"].idxmax()        # the team's lead QB rusher
+                    qb_ypg = float(t.loc[pid, "rush_ypg"])
+                    qb_name = names.get(str(pid), "QB")
+            dr = qr.defense_rank(qdef, d)
+            head = f"**{o}: {qb_name} — {qb_ypg:.0f} rush yd/g**" if qb_ypg is not None else f"**{o}** — pocket QB (minimal rushing)"
+            st.markdown(head)
+            if dr:
+                ypg_allowed, rank, n = dr
+                soft = "soft" if rank >= n * 0.66 else ("tough" if rank <= n * 0.34 else "average")
+                st.caption(f"{d} allows {ypg_allowed:.0f} QB-rush yd/g — {ordinal(rank)} of {n} ({soft})")
+                if qb_ypg and qb_ypg >= 22 and rank >= n * 0.6:
+                    takes.append(f"<b>{qb_name}</b> (runner) into <b>{d}</b>'s soft QB-rush front — "
+                                 "live for rushing yards + a rushing/anytime-TD prop")
+    if takes:
+        st.markdown('<div class="sub" style="margin-top:8px">▸ ' + "<br>▸ ".join(takes) + "</div>",
+                    unsafe_allow_html=True)
+    return True
+
+
 def _scheme_lab(away, home, off, deff, blitz, extras) -> None:
     """The deeper breakdown, promoted to its own space: coverage, scheme, trenches, personnel."""
     from data import sharp_value as sv
@@ -867,6 +915,9 @@ def _scheme_lab(away, home, off, deff, blitz, extras) -> None:
         any_sharp = True
         st.divider()
     if _scheme_identity(away, home, extras):
+        any_sharp = True
+        st.divider()
+    if _qb_rush_panel(away, home, extras):
         any_sharp = True
         st.divider()
     _trench_lab(away, home, deff, extras)
