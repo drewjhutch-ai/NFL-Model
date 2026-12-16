@@ -397,3 +397,126 @@ season,week,player,stat,side,line,model_p,market_p,proj
 2026,14,Josh Downs,Rec yds,Over,47.5,0.5225,0.5,49.3
 2026,14,Josh Allen,Pass yds,Under,224.5,0.5196,0.5,221.8
 2026,14,Kirk Cousins,Pass yds,Under,235.0,0.5068,0.4989,234.0
+2026,15,Jaylen Waddle,Rec,Over,3.5,0.65,0.9913,4.6
+2026,15,Ja'Marr Chase,Rec,Over,6.5,0.658,0.9827,8.1
+2026,15,Jameson Williams,Rec,Over,3.5,0.5435,0.9664,3.9
+2026,15,Emmett Johnson,Rec yds,Over,10.5,0.9281,0.5,32.5
+2026,15,Emmett Johnson,Rush yds,Over,13.5,0.9234,0.4945,37.1
+2026,15,Emanuel Wilson,Rush yds,Over,32.5,0.8587,0.4995,67.5
+2026,15,RJ Harvey,Rec yds,Over,24.5,0.8544,0.5044,53.3
+2026,15,Kyren Williams,Rush yds,Over,37.5,0.8337,0.5,71.9
+2026,15,Jahmyr Gibbs,Rec yds,Over,22.5,0.8294,0.5,45.0
+2026,15,RJ Harvey,Rec,Over,3.5,0.8085,0.4934,5.8
+2026,15,Rhamondre Stevenson,Rec,Under,3.0,0.6491,0.798,3.0
+2026,15,Jonah Coleman,Rec,Over,1.5,0.875,0.3783,3.8
+2026,15,Jaylen Warren,Rec,Under,3.5,0.7954,0.6046,2.3
+2026,15,Rico Dowdle,Rush yds,Over,22.5,0.7554,0.5,35.3
+2026,15,Tre Tucker,Rec yds,Over,28.5,0.7475,0.4967,45.6
+2026,15,Matthew Stafford,Pass yds,Over,231.5,0.7477,0.5,273.3
+2026,15,Deebo Samuel Sr.,Rec yds,Over,36.5,0.7397,0.5,57.3
+2026,15,Aaron Jones,Rush yds,Over,33.5,0.7388,0.5,50.7
+2026,15,Ashton Jeanty,Rec yds,Over,28.5,0.7232,0.4978,43.1
+2026,15,DeVonta Smith,Rec,Over,4.5,0.7463,0.5748,6.4
+2026,15,DeVonta Smith,Rec yds,Over,57.5,0.7226,0.5005,86.8
+2026,15,Chuba Hubbard,Rush yds,Over,79.0,0.719,0.5011,114.8
+2026,15,Caleb Williams,Pass yds,Under,252.5,0.7088,0.4995,221.7
+2026,15,J.K. Dobbins,Rush yds,Over,25.5,0.7086,0.5,36.3
+2026,15,Bryce Young,Pass yds,Over,258.5,0.7047,0.5,295.3
+2026,15,Chuba Hubbard,Rec yds,Over,19.5,0.7059,0.5044,28.4
+2026,15,Kaelon Black,Rush yds,Over,30.5,0.7008,0.5016,42.8
+2026,15,Emmett Johnson,Rec,Over,1.5,0.7068,0.5363,2.6
+2026,15,Bijan Robinson,Rec yds,Over,24.5,0.6959,0.5089,34.9
+2026,15,Tee Higgins,Rec,Over,4.5,0.6895,0.5147,5.9
+2026,15,Jameson Williams,Rec yds,Over,49.5,0.6836,0.5,68.8
+2026,15,Chase Brown,Rec,Over,3.5,0.701,0.5642,4.9
+2026,15,Josh Allen,Pass yds,Under,255.5,0.6771,0.5,229.1
+2026,15,Malik Nabers,Rec,Over,5.5,0.5937,0.6787,6.3
+2026,15,CeeDee Lamb,Rec yds,Over,90.5,0.6723,0.4955,123.0
+2026,15,Jalen Coker,Rec,Over,3.5,0.6855,0.5638,4.8
+2026,15,Christian McCaffrey,Rec yds,Over,32.5,0.6578,0.5005,42.9
+2026,15,George Pickens,Rec yds,Over,64.5,0.6566,0.5,85.0
+2026,15,Tetairoa McMillan,Rec yds,Over,65.0,0.656,0.4978,85.5
+2026,15,Jalen Coker,Rec yds,Over,52.0,0.654,0.4978,68.2
+2026,15,Deebo Samuel Sr.,Rec,Over,3.5,0.6554,0.5028,4.6
+2026,15,Tee Higgins,Rec yds,Over,71.0,0.6535,0.4989,93.0
+2026,15,Cam Skattebo,Rush yds,Over,52.5,0.6501,0.5,67.0
+2026,15,Nico Collins,Rec,Over,4.5,0.67,0.5716,5.8
+2026,15,Brock Bowers,Rec yds,Over,61.0,0.6436,0.4978,78.4
+2026,15,Jahmyr Gibbs,Rec,Over,3.5,0.6286,0.4574,4.4
+2026,15,Brock Purdy,Pass yds,Over,264.5,0.641,0.5005,289.0
+2026,15,CeeDee Lamb,Rec,Over,7.5,0.6278,0.4604,9.0
+2026,15,Kyle Monangai,Rush yds,Over,44.5,0.6387,0.4967,55.7
+2026,15,Bo Nix,Pass yds,Over,227.5,0.6382,0.5,248.1
+2026,15,Javonte Williams,Rec,Over,2.5,0.6237,0.4559,3.3
+2026,15,Jacoby Brissett,Pass yds,Under,233.5,0.636,0.5,214.9
+2026,15,Kenneth Walker III,Rush yds,Over,88.0,0.6348,0.5005,109.3
+2026,15,Malik Nabers,Rec yds,Over,59.0,0.6328,0.5011,74.3
+2026,15,Courtland Sutton,Rec,Under,2.5,0.4721,0.5856,2.8
+2026,15,Travis Kelce,Rec yds,Over,41.0,0.6278,0.5,51.1
+2026,15,Jared Goff,Pass yds,Under,231.5,0.6272,0.5,214.2
+2026,15,Chuba Hubbard,Rec,Over,2.5,0.6561,0.6005,3.5
+2026,15,Jaylen Warren,Rec yds,Over,16.5,0.6237,0.5,20.4
+2026,15,Kenneth Walker III,Rec,Over,2.5,0.6312,0.5253,3.3
+2026,15,Patrick Mahomes,Pass yds,Over,231.5,0.6209,0.5005,249.6
+2026,15,Aaron Jones,Rec,Under,2.5,0.5603,0.6192,2.5
+2026,15,Jaylen Waddle,Rec yds,Over,44.0,0.618,0.5022,53.9
+2026,15,Tetairoa McMillan,Rec,Under,5.0,0.4183,0.5504,6.3
+2026,15,Chase Brown,Rush yds,Over,47.5,0.6118,0.4962,56.7
+2026,15,D'Andre Swift,Rush yds,Over,46.5,0.612,0.5005,55.6
+2026,15,Josh Jacobs,Rec,Under,3.5,0.5148,0.5913,3.6
+2026,15,Amon-Ra St. Brown,Rec yds,Over,72.5,0.6078,0.5,87.2
+2026,15,Christian McCaffrey,Rush yds,Over,64.5,0.6052,0.4995,76.2
+2026,15,George Pickens,Rec,Over,5.5,0.5913,0.4712,6.3
+2026,15,Bijan Robinson,Rush yds,Over,79.5,0.5979,0.4955,92.8
+2026,15,Ja'Marr Chase,Rec yds,Over,92.0,0.5997,0.5022,109.0
+2026,15,J.J. McCarthy,Pass yds,Under,216.5,0.5947,0.4989,204.4
+2026,15,Mike Washington Jr.,Rush yds,Over,28.5,0.5906,0.5044,32.9
+2026,15,Josh Allen,Rush yds,Under,44.0,0.589,0.5,38.5
+2026,15,Woody Marks,Rec,Under,2.5,0.615,0.5918,2.2
+2026,15,Matthew Golden,Rec yds,Over,86.0,0.5856,0.4978,99.4
+2026,15,Josh Downs,Rec,Over,3.5,0.5362,0.5812,3.9
+2026,15,DK Metcalf,Rec,Under,3.5,0.5883,0.5152,3.3
+2026,15,D'Andre Swift,Rec,Over,2.5,0.5818,0.4973,3.1
+2026,15,Kirk Cousins,Pass yds,Over,242.5,0.5786,0.5,254.5
+2026,15,Nico Collins,Rec yds,Over,66.5,0.5783,0.5011,75.9
+2026,15,Derrick Henry,Rush yds,Over,62.5,0.5737,0.5,70.1
+2026,15,Khalil Shakir,Rec,Under,4.5,0.5082,0.5601,4.7
+2026,15,C.J. Stroud,Pass yds,Under,248.5,0.5721,0.4989,237.9
+2026,15,Travis Kelce,Rec,Over,3.5,0.4932,0.5504,3.7
+2026,15,Khalil Shakir,Rec yds,Over,55.0,0.5682,0.4995,61.7
+2026,15,Bijan Robinson,Rec,Over,3.5,0.5752,0.5221,4.1
+2026,15,Jordan Mason,Rush yds,Over,43.5,0.5664,0.5,48.2
+2026,15,Bhayshul Tuten,Rush yds,Over,65.5,0.5656,0.5,72.5
+2026,15,Amon-Ra St. Brown,Rec,Over,6.5,0.5751,0.5332,7.3
+2026,15,Jaylen Warren,Rush yds,Over,73.5,0.5642,0.5,81.2
+2026,15,Christian McCaffrey,Rec,Over,3.5,0.5802,0.5553,4.1
+2026,15,Dalton Kincaid,Rec yds,Over,43.5,0.5594,0.5016,48.0
+2026,15,Ashton Jeanty,Rec,Over,3.5,0.5644,0.5218,4.1
+2026,15,Tre Tucker,Rec,Under,2.5,0.5024,0.5447,2.7
+2026,15,DJ Moore,Rec,Under,4.5,0.566,0.5391,4.3
+2026,15,Blake Corum,Rush yds,Over,97.5,0.5535,0.5,105.9
+2026,15,Fernando Mendoza,Pass yds,Under,184.0,0.554,0.5011,178.1
+2026,15,Brock Bowers,Rec,Under,5.5,0.5142,0.5478,5.6
+2026,15,Rhamondre Stevenson,Rush yds,Over,49.5,0.5502,0.5011,53.5
+2026,15,Chase Brown,Rec yds,Over,26.5,0.543,0.4956,28.5
+2026,15,Justin Herbert,Pass yds,Over,217.5,0.5441,0.5,223.4
+2026,15,Josh Downs,Rec yds,Over,40.5,0.5422,0.5016,43.4
+2026,15,Sam Darnold,Pass yds,Under,217.5,0.5398,0.4995,212.3
+2026,15,Matthew Golden,Rec,Over,5.5,0.5424,0.5158,6.0
+2026,15,Jahmyr Gibbs,Rush yds,Under,88.5,0.5349,0.4989,83.9
+2026,15,Jacory Croskey-Merritt,Rush yds,Over,63.5,0.534,0.5022,66.9
+2026,15,Dak Prescott,Pass yds,Over,256.5,0.5314,0.5,261.5
+2026,15,Saquon Barkley,Rush yds,Under,47.5,0.5307,0.5005,45.3
+2026,15,Jordan Love,Pass yds,Over,285.5,0.5292,0.5,290.6
+2026,15,Javonte Williams,Rush yds,Over,63.5,0.5289,0.5,66.4
+2026,15,Omarion Hampton,Rush yds,Over,59.0,0.5287,0.5,61.7
+2026,15,Josh Jacobs,Rush yds,Under,64.5,0.5237,0.4989,62.2
+2026,15,Ashton Jeanty,Rush yds,Under,43.5,0.5225,0.5044,42.0
+2026,15,Joe Burrow,Pass yds,Under,300.5,0.5213,0.5011,296.7
+2026,15,Dalton Kincaid,Rec,Under,3.5,0.5228,0.5173,3.6
+2026,15,Jonah Coleman,Rush yds,Under,70.5,0.5096,0.5033,69.5
+2026,15,DJ Moore,Rec yds,Under,60.5,0.5091,0.5,59.6
+2026,15,Woody Marks,Rush yds,Under,41.0,0.5094,0.5044,40.4
+2026,15,Zach Charbonnet,Rush yds,Under,75.5,0.504,0.4995,75.0
+2026,15,DK Metcalf,Rec yds,Under,46.5,0.5043,0.5,46.2
+2026,15,Justin Herbert,Rush yds,Under,26.5,0.5044,0.5,26.3
